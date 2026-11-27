@@ -7,7 +7,7 @@ name = "fasttransform"
 dynamic = ["version"]
 description = "Transform is the main building block of data pipelines in fastai. And elsewhere if you want."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{name = "Jeremy Howard and Rens Dimmendaal and Alexis Gallagher", email = "info@fast.ai"}]
 keywords = ['nbdev', 'jupyter', 'notebook', 'python']
