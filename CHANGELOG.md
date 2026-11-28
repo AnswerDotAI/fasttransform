@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 0.0.6
+
+### Bugs Squashed
+
+- Fix dispatch under beartype>=0.23 and pickling under plum-dispatch>=2.10 ([#17](https://github.com/AnswerDotAI/fasttransform/pull/17)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.5
 
 ### Bugs Squashed
