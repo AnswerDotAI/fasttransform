@@ -18,9 +18,9 @@ dependencies = ['fastcore>=2.2.22', 'plum-dispatch']
 Repository = "https://github.com/AnswerDotAI/fasttransform"
 Documentation = "https://AnswerDotAI.github.io/fasttransform"
 
-[project.entry-points.nbdev]
-fasttransform = "fasttransform._modidx:d"
 
+[project.entry-points.fastship]
+fasttransform = "fasttransform._modidx:d"
 [project.optional-dependencies]
 dev = ['matplotlib', 'numpy', 'pandas']
 
@@ -30,11 +30,17 @@ version = {attr = "fasttransform.__version__"}
 [tool.setuptools.packages.find]
 include = ["fasttransform"]
 
-[tool.nbdev]
-to_meta = ["export"]
-allowed_metadata_keys = ['solveit']
-allowed_cell_metadata_keys = ['solveit_ai']
-custom_sidebar = false
-
 [tool.chkstyle]
 skip_paths = ["_modidx.py"]
+
+[tool.fastship]
+to-meta = ["export"]
+allowed-metadata-keys = ['solveit']
+allowed-cell-metadata-keys = ['solveit_ai']
+math = "dollars"
+title = "fasttransform"
+site-url = "https://AnswerDotAI.github.io/fasttransform"
+description = "Transform is the main building block of data pipelines in fastai. And elsewhere if you want."
+open-graph = true
+twitter-card = true
+toc = true
