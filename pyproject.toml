@@ -4,7 +4,6 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fasttransform"
-dynamic = ["version"]
 description = "Transform is the main building block of data pipelines in fastai. And elsewhere if you want."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,6 +12,7 @@ authors = [{name = "Jeremy Howard and Rens Dimmendaal and Alexis Gallagher", ema
 keywords = ['nbdev', 'jupyter', 'notebook', 'python']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['fastcore>=2.2.22', 'plum-dispatch']
+version = "0.0.7"
 
 [project.urls]
 Repository = "https://github.com/AnswerDotAI/fasttransform"
@@ -23,9 +23,6 @@ Documentation = "https://AnswerDotAI.github.io/fasttransform"
 fasttransform = "fasttransform._modidx:d"
 [project.optional-dependencies]
 dev = ['matplotlib', 'numpy', 'pandas']
-
-[tool.setuptools.dynamic]
-version = {attr = "fasttransform.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["fasttransform"]
