@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 0.0.7
+
+### Bug Fixes
+
+- Support Plum 2.11 ([#18](https://github.com/AnswerDotAI/fasttransform/pull/18)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.6
 
 ### Bugs Squashed
