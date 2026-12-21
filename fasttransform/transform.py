@@ -49,9 +49,8 @@ def _reg(fn, f, precedence=0):
 
 def _merge_funcs(*fs):
     "Merge multiple plum Functions by combining their methods"
-    fs = fs[::-1]  # overwrite old implementations with new ones
-    res = Function(fs[-1].methods[0].implementation)
-    for f in fs:
+    res = Function(fs[0].methods[0].implementation)
+    for f in reversed(fs):  # overwrite old implementations with new ones
         for m in f.methods: _reg(res, m.implementation, m.signature.precedence)
     return res
 
@@ -84,10 +83,9 @@ class _TfmMeta(type):
     def __new__(cls, name, bases, namespace):
         new_cls = super().__new__(cls, name, bases, namespace)
         for nm in _tfm_methods:
-            if hasattr(new_cls, nm):
-                funcs = [getattr(new_cls, nm)] + [getattr(b, nm,None) for b in bases]
-                funcs = [f for f in funcs if f]
-                if funcs: setattr(new_cls, nm, _merge_funcs(*funcs))
+            funcs = [namespace.get(nm)] + [getattr(b, nm, None) for b in bases]
+            funcs = [f for f in funcs if f]
+            if funcs: setattr(new_cls, nm, _merge_funcs(*funcs))
         # _TfmMeta.__call__ shadows the signature of inheriting classes, set it back
         new_cls.__signature__ = inspect.signature(new_cls.__init__)
         return new_cls
@@ -102,15 +100,15 @@ class Transform(metaclass=_TfmMeta):
         self.order = ifnone(order, getattr(self, 'order', 0))
         if not is_listy(enc): 
             self.order = getattr(enc,'order',self.order)
-            if len(type_hints(enc)) > 0: self.input_types = union2tuple(first(type_hints(enc).values()))
+            if hints:=type_hints(enc): self.input_types = union2tuple(first(hints.values()))
         if enc:=L(enc): 
-                self._name = _get_name(enc[0])
-                if not hasattr(enc[0],'__name__'): # Plum requires enc to have __name__ attr
-                    f = enc[0]
-                    def wrapped_enc(*args,**kwargs): return f(*args,**kwargs)
-                    wrapped_enc.__name__ = self._name
-                    enc[0] = wrapped_enc
-                self.encodes = Function(enc[0])
+            self._name = _get_name(enc[0])
+            if not hasattr(enc[0],'__name__'): # Plum requires enc to have __name__ attr
+                f = enc[0]
+                def wrapped_enc(*args,**kwargs): return f(*args,**kwargs)
+                wrapped_enc.__name__ = self._name
+                enc[0] = wrapped_enc
+            self.encodes = Function(enc[0])
         for e in enc: _reg(self.encodes, e)
         if dec:=L(dec): self.decodes = Function(dec[0])
         for d in dec: _reg(self.decodes, d)
