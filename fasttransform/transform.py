@@ -139,7 +139,7 @@ class Transform(metaclass=_TfmMeta):
         f = getattr(self,nm)
         if isinstance(f,MethodType): f, f_args = f._f, (self,)+args
         else: f_args = args
-        try: method, ret_type = f._resolve_method_with_cache(f_args)
+        try: method, ret_type = f.resolve_method(f_args)
         except NotFoundLookupError: return x
         return retain_type(method(*f_args,**kwargs), x, ret_type)
 
