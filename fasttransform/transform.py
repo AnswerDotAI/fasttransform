@@ -243,16 +243,10 @@ class Pipeline:
     "A pipeline of composed (for encode/decode) transforms, setup with types"
     def __init__(self, funcs=None, split_idx=None):
         self.split_idx,self.default = split_idx,None
-        if funcs is None: funcs = []
         if isinstance(funcs, Pipeline): self.fs = funcs.fs
         else:
             if isinstance(funcs, Transform): funcs = [funcs]
-            self.fs = L(ifnone(funcs,[noop])).map(mk_transform).sorted(key='order')
-        for f in self.fs:
-            name = camel2snake(type(f).__name__)
-            a = getattr(self,name,None)
-            if a is not None: f = L(a)+f
-            setattr(self, name, f)
+            self.fs = L(funcs).map(mk_transform).sorted(key='order')
 
     def setup(self, items=None, train_setup=False):
         tfms = self.fs[:]
@@ -269,8 +263,11 @@ class Pipeline:
     def __repr__(self): return f"Pipeline: {' -> '.join([f.name for f in self.fs if f.name != 'noop'])}"
     def __getitem__(self,i): return self.fs[i]
     def __setstate__(self,data): self.__dict__.update(data)
-    def __getattr__(self,k): return gather_attrs(self, k, 'fs')
-    def __dir__(self): return super().__dir__() + gather_attr_names(self, 'fs')
+    def _by_type(self): return groupby(self.fs, lambda f: camel2snake(type(f).__name__))
+    def __getattr__(self, k):
+        if k!='fs' and (tfms := self._by_type().get(k)): return detuplify(L(tfms))
+        return gather_attrs(self, k, 'fs')
+    def __dir__(self): return super().__dir__() + list(self._by_type()) + gather_attr_names(self, 'fs')
 
     def decode  (self, o, full=True):
         if full: return compose_tfms(o, tfms=self.fs, is_enc=False, reverse=True, split_idx=self.split_idx)
