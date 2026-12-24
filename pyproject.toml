@@ -12,7 +12,7 @@ authors = [{name = "Jeremy Howard and Rens Dimmendaal and Alexis Gallagher", ema
 keywords = ['nbdev', 'jupyter', 'notebook', 'python']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['fastcore>=2.2.22', 'plum-dispatch']
-version = "0.0.8"
+version = "0.0.9"
 
 [project.urls]
 Repository = "https://github.com/AnswerDotAI/fasttransform"
