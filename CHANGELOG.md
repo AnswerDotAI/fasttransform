@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 0.0.8
+
+### Bug Fixes
+
+- Keep Pipeline attribute lookup in sync with its transforms ([#19](https://github.com/AnswerDotAI/fasttransform/pull/19)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.7
 
 ### Bug Fixes
