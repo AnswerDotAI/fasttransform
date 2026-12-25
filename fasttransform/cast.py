@@ -59,17 +59,11 @@ def retain_type(new, old, ret_type=Any,as_copy=False):
 # %% #f3cd995c
 def retain_types(new, old=None, typs=None):
     "Cast each item of `new` to type of matching item in `old` if it's a superclass"
-    if not is_listy(new): 
-        typs = Any if typs is None else typs  # make fasttransform.utils.retain_type compatible
-        return retain_type(new, old,typs)
-    if typs is not None:
-        if isinstance(typs, dict):
-            t = first(typs.keys())
-            typs = typs[t]
-        else: t,typs = typs,None
-    else: t = type(old) if old is not None and isinstance(old,type(new)) else type(new)
+    if not is_listy(new): return retain_type(new, old, ifnone(typs, Any))
+    if isinstance(typs, dict): t,typs = first(typs.items())
+    elif typs is not None: t,typs = typs,None
+    else: t = type(old) if isinstance(old, type(new)) else type(new)
     return t(L(new, old, typs).map_zip(retain_types, cycled=True))
-     
 
 # %% #c6f1ec26
 def explode_types(o):
